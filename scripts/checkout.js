@@ -34,7 +34,7 @@ cart.forEach((cartItem) => {
             <span>
               Quantity: <span class="quantity-label">${cartItem.quantity}</span>
             </span>
-            <span class="update-quantity-link link-primary">
+            <span class="update-quantity-link link-primary js-update-link" data-product-id = "${matchingProduct.id}">
               Update
             </span>
             <span class="delete-quantity-link link-primary js-delete-quantity-link" data-product-id = "${matchingProduct.id}">
@@ -121,6 +121,14 @@ document.querySelectorAll('.js-delete-quantity-link')
    document.querySelector('.js-return-to-home-link')
     .innerHTML = `${cartQuantity} items`;
 }
+
+document.querySelectorAll('.js-update-link')
+.forEach((link) =>{
+  link.addEventListener('click' , () =>{
+    const productId = link.dataset.productId
+    console.log(productId);
+  })
+})
 
 
 updateCartQuantity();
