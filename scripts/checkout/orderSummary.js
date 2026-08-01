@@ -4,6 +4,7 @@ import { formatCurrency } from '../utils/money.js';
 import { deliveryOptions , getDeliveryOption} from '../../data/deliveryOptions.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { renderPaymentSummary } from './paymentSummary.js';
+import { renderCheckoutHeader } from './checkoutHeader.js';
 
 export function renderOrderSummary(){
 
@@ -132,6 +133,7 @@ export function renderOrderSummary(){
 
         removeFromCart(productId);
         renderOrderSummary();
+        renderCheckoutHeader();
         renderPaymentSummary();
         updateCartQuantity()
       });
