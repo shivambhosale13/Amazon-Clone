@@ -1,5 +1,6 @@
 import {renderOrderSummary} from '../../scripts/checkout/orderSummary.js';
 import { loadFromStorage  , cart} from '../../data/cart.js';
+
 describe('test suite : test renderOrderSummary', ()=>{
 
   const productId1 = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
@@ -59,6 +60,18 @@ describe('test suite : test renderOrderSummary', ()=>{
     expect(
       document.querySelector(`.js-product-name-${productId2}`).innerText
     ).toContain('Intermediate Size Basketball');
+
+    expect(
+      document.querySelector(`
+        .js-product-price-${productId1}`).innerText
+    ).toEqual('$ 10.90');
+
+    expect(
+      document.querySelector(`
+        .js-product-price-${productId2}`).innerText
+    ).toEqual('$ 20.95');
+
+
   });
   
 
@@ -86,5 +99,10 @@ describe('test suite : test renderOrderSummary', ()=>{
       document.querySelector(`.js-product-name-${productId2}`).innerText
     ).toContain('Intermediate Size Basketball');
 
-  })
+    expect(
+      document.querySelector(`
+        .js-product-price-${productId2}`).innerText
+    ).toEqual('$ 20.95');
+
+  });
 });
