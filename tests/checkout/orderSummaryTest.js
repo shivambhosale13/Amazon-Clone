@@ -1,5 +1,6 @@
 import {renderOrderSummary} from '../../scripts/checkout/orderSummary.js';
 import { loadFromStorage  , cart} from '../../data/cart.js';
+import { renderPaymentSummary } from '../../scripts/checkout/paymentSummary.js';
 
 describe('test suite : test renderOrderSummary', ()=>{
 
@@ -32,6 +33,7 @@ describe('test suite : test renderOrderSummary', ()=>{
 
     loadFromStorage();
     renderOrderSummary();
+
   });
 
   afterEach(() => {
@@ -104,5 +106,24 @@ describe('test suite : test renderOrderSummary', ()=>{
         .js-product-price-${productId2}`).innerText
     ).toEqual('$ 20.95');
 
+  });
+
+  it('updates the delivery option', () => {
+    document.querySelector(`.js-delivery-option-${productId1}-3`).click();
+
+    expect(
+      document.querySelector(`.js-delivery-option-input-${productId1}-3`).checked
+    ).toEqual(true);
+
+    expect(cart.length).toEqual(2);
+    expect(cart[0].productId).toEqual(productId1);
+    expect(cart[0].deliveryOptionId).toEqual('3');
+
+    expect(
+      document.querySelector('.js-payment-summary-shipping').innerText
+    ).toEqual('$14.98');
+    expect(
+      document.querySelector('.js-payment-summary-total').innerText
+    ).toEqual('$63.50');
   });
 });
