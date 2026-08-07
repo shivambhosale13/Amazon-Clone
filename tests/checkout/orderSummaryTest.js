@@ -66,12 +66,12 @@ describe('test suite : test renderOrderSummary', ()=>{
     expect(
       document.querySelector(`
         .js-product-price-${productId1}`).innerText
-    ).toEqual('$ 10.90');
+    ).toEqual('$10.90');
 
     expect(
       document.querySelector(`
         .js-product-price-${productId2}`).innerText
-    ).toEqual('$ 20.95');
+    ).toEqual('$20.95');
 
 
   });
@@ -104,7 +104,7 @@ describe('test suite : test renderOrderSummary', ()=>{
     expect(
       document.querySelector(`
         .js-product-price-${productId2}`).innerText
-    ).toEqual('$ 20.95');
+    ).toEqual('$20.95');
 
   });
 
