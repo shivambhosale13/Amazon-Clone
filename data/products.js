@@ -12,7 +12,7 @@ export function getProduct(productId) {
   return matchingProduct;
 }
 
-class Product {
+export class Product {
   id;
   image;
   name;
@@ -41,7 +41,7 @@ class Product {
   }
 }
 
-class Clothing extends Product {
+export class Clothing extends Product {
   sizeChartLink;
 
   constructor(productDetails) {
@@ -60,7 +60,7 @@ class Clothing extends Product {
 }
 
 
-class Appliances extends Product{
+export class Appliance extends Product{
   instructionsLink;
   warrantyLink;
 
@@ -78,7 +78,7 @@ class Appliances extends Product{
         Instructions
       </a>
       <a href="${this.warrantyLink}" target="_blank">
-        Warrenty
+        Warranty
       </a>
     `;
   }
@@ -790,7 +790,7 @@ export const products = [
     return new Clothing(productDetails);
   } else if (productDetails.type === 'appliance')
     {
-    return new Appliances(productDetails);
+    return new Appliance(productDetails);
   }
   return new Product(productDetails);
 });
