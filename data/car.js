@@ -1,6 +1,7 @@
 class Car{
   brand;
   model;
+  isTrunkOpen = false;
   speed = 0;
 
   constructor(carDetails){
@@ -9,11 +10,18 @@ class Car{
   }
 
    go() {
-    this.speed += 5;
+    if (!this.isTrunkOpen) {
+      this.speed += 5;
+    }
 
     // Limit the speed to 200.
     if (this.speed > 200) {
       this.speed = 200;
+    }
+
+    if (this.openTrunk){
+      console.log('Trunk is Open')
+      return
     }
   }
 
@@ -26,8 +34,20 @@ class Car{
     }
   }
 
+  openTrunk(){
+    if (this.speed === 0) {
+      this.isTrunkOpen = true;
+    }
+  }
+
+  closeTrunk(){
+    this.isTrunkOpen = false;
+  }
+
   displayInfo(){
-    console.log(`Brand : ${this.brand} model : ${this.model} , Speed : ${this.speed} km/h`);
+    const trunkStatus = this.isTrunkOpen ? 'open' : 'closed';
+
+    console.log(`Brand : ${this.brand} model : ${this.model} , Speed : ${this.speed} km/h ,Trunk: ${trunkStatus}`);
   }
 }
 
@@ -45,14 +65,17 @@ console.log(car2);
 
 
 
-car1.go();
-car1.go();
-car1.go();
-car1.brake();
+car1.openTrunk();
 car1.displayInfo();
 
 car2.displayInfo();
 car2.go();
 car2.brake();
 car2.brake();
+car2.displayInfo();
+
+// Trunk should open since the car is not moving.
+car2.openTrunk();
+// Car should not go since the trunk is open.
+car2.go();
 car2.displayInfo();
