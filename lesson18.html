@@ -40,6 +40,15 @@
       console.log(text);
     }
     postGreeting();
+
+
+    async function getAmazon() {
+      const response = await fetch( 'http://amazon.com'
+      );
+      const text = await response.text();
+      console.log(text);
+    }
+    getAmazon();
   </script>
 </body>
 </html>
