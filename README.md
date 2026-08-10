@@ -157,6 +157,7 @@ The layout adapts to different screen sizes using responsive CSS.
 ## 📂 Project Structure
 
 ```text
+
 JAVASCRIPT-AMAZON-PROJECT/
 │
 ├── backend/
