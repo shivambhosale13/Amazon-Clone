@@ -140,7 +140,9 @@ The tests are located inside the:
 
 tests/ directory.
 
-📱 Responsive Design
+---
+
+## 📱 Responsive Design
 
 The website is designed to work across different screen sizes, including:
 
@@ -150,8 +152,11 @@ The website is designed to work across different screen sizes, including:
 
 The layout adapts to different screen sizes using responsive CSS.
 
-📂 Project Structure
+---
 
+## 📂 Project Structure
+
+```text
 JAVASCRIPT-AMAZON-PROJECT/
 │
 ├── backend/
@@ -209,9 +214,13 @@ JAVASCRIPT-AMAZON-PROJECT/
 ├── orders.html
 └── tracking.html
 
+```
+
 Note: cart-class.js, cart-oop.js, backend-practice.js, and other practice files were used during the learning/development process and may not be part of the final application flow.
 
-🎯 What I Learned
+---
+
+## 🎯 What I Learned
 
 Through this project, I gained practical experience with:
 
@@ -231,9 +240,11 @@ Responsive web design
 Unit testing with Jasmine
 Organizing a larger JavaScript project
 
-▶️ How to Run the Project
+---
+
+## ▶️ How to Run the Project
 1. Clone the repository
-git clone https://github.com/shivambhosale13/Amazon-Clone
+```text git clone https://github.com/shivambhosale13/Amazon-Clone ```
 
 2. Open the project
 
@@ -255,7 +266,7 @@ You can navigate through:
 
 Amazon → Checkout → Orders → Tracking
 
-🧪 Running Tests
+## 🧪 Running Tests
 
 Open the Jasmine test runner included in the project and run the available test suites.
 
@@ -264,13 +275,17 @@ The tests are located in:
 
 tests/
 
-⚠️ Disclaimer
+---
+
+## ⚠️ Disclaimer
 
 This project is created for educational and portfolio purposes.
 
 It is not affiliated with, sponsored by, or endorsed by Amazon.
 
-👨‍💻 Author
+---
+
+## 👨‍💻 Author
 Shivam Bhosale
 
 B.Sc. Computer Science Student
